@@ -16,8 +16,17 @@ namespace SurgeryUpgrade
         public static PatientData Patient;
         public static bool Washed;
         public static string Result;
+        public static readonly HashSet<PatientData> CuredPatients = new();
+
+        public static void MarkCured(PatientData patient)
+        {
+            if (patient != null) CuredPatients.Add(patient);
+        }
+
+        public static bool IsCured(PatientData patient) => patient != null && CuredPatients.Contains(patient);
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() { Patient = null; Washed = false; Result = null; }
+        static void Reset() { Patient = null; Washed = false; Result = null; CuredPatients.Clear(); }
     }
 
     public static class WorldUI
@@ -169,6 +178,14 @@ namespace SurgeryUpgrade
 
         private void PositionQuiz(Camera camera)
         {
+            if (door != null)
+            {
+                Vector3 doorPos = door.transform.position;
+                Vector3 inRoomPos = new Vector3(Mathf.Max(doorPos.x + 1.05f, -15.0f), 1.50f, doorPos.z);
+                quizAnchor.SetPositionAndRotation(inRoomPos, Quaternion.LookRotation(Vector3.left));
+                return;
+            }
+
             var direction = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up).normalized;
             if (direction.sqrMagnitude < .01f) direction = Vector3.forward;
             quizAnchor.SetPositionAndRotation(camera.transform.position + direction * 1.25f, Quaternion.LookRotation(direction));

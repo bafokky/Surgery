@@ -19,6 +19,7 @@ public class MagneticBoardController : MonoBehaviour
     {
         if (cardSocket != null)
         {
+            cardSocket.recycleDelayTime = 0.2f;
             cardSocket.selectEntered.AddListener(OnCardPlaced);
             cardSocket.selectExited.AddListener(OnCardRemoved);
         }
@@ -58,7 +59,12 @@ public class MagneticBoardController : MonoBehaviour
         if (protocolPanel != null) protocolPanel.SetActive(true);
 
         if (selectedPatientHeader != null)
-            selectedPatientHeader.text = $"Оперируемый: {patient.fullName} ({patient.diagnosis})";
+        {
+            bool isCured = SurgeryUpgrade.FlowState.IsCured(patient);
+            selectedPatientHeader.text = isCured
+                ? $"Оперируемый: {patient.fullName} ({patient.diagnosis}) — ВЫЛЕЧЕН"
+                : $"Оперируемый: {patient.fullName} ({patient.diagnosis})";
+        }
 
         if (protocolStepsText != null)
         {

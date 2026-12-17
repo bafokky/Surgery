@@ -400,8 +400,9 @@ namespace SurgeryUpgrade
         private IEnumerator Finish()
         {
             finishing=true;phase=Phase.Complete;Show();
+            FlowState.MarkCured(patient);
             int precision=accuracyCount>0?Mathf.RoundToInt(accuracySum/accuracyCount*100):0;
-            FlowState.Result=$"Пациент: {patient.fullName}\nСценарий завершён\nТочность линии: {precision}%\nТочки шва: {stitchIndex}/{stitches.Count}\nВремя: {Mathf.RoundToInt(activeTime)} сек.\nОшибки: {errors}";
+            FlowState.Result=$"Пациент: {patient.fullName}\nСтатус: Пациент вылечен\nСценарий завершён\nТочность линии: {precision}%\nТочки шва: {stitchIndex}/{stitches.Count}\nВремя: {Mathf.RoundToInt(activeTime)} сек.\nОшибки: {errors}";
             instructions.text="Готово! Возвращение в предоперационную…";
             yield return new WaitForSecondsRealtime(1.2f);
             var cam=Camera.main;
